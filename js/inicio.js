@@ -42,8 +42,24 @@
   /* ---------- 3. "Del boceto a tu web en línea" ----------
      data-fx="track": la ventana pasa de boceto a código y a web al bajar. */
   PW.efecto('track', function (el, r, vh, vw) {
-    var span = r.height - vh;
-    var e = vw > 900 && span > 0 ? PW.clamp01(-r.top / span) : 1;
+    var e;
+    if (vw > 900) {
+      // Ordenador: la sección se queda fija y avanza al bajar
+      var span = r.height - vh;
+      e = span > 0 ? PW.clamp01(-r.top / span) : 1;
+    } else {
+      // Móvil: sin parte fija; avanza mientras la ventana cruza la pantalla.
+      // Empieza cuando la ventana asoma por abajo y termina cuando se ve entera.
+      // (se mide sin el giro de la ventana para que no tiemble)
+      var win = el.querySelector('.evo-win');
+      var stage = el.querySelector('.evo-stage');
+      var wh = win ? win.offsetHeight : r.height;
+      var pad = stage ? parseFloat(getComputedStyle(stage).paddingBottom) || 0 : 0;
+      var wTop = r.bottom - pad - wh;      // dónde empieza la ventana
+      var ini = vh * 0.95;                 // borde de arriba de la ventana asomando
+      var fin = vh * 0.92 - wh;            // ventana entera a la vista
+      e = ini > fin ? PW.clamp01((ini - wTop) / (ini - fin)) : 1;
+    }
     PW.setVar(el, '--e', e.toFixed(4));
     PW.setAttr(el, 'data-step', e < 0.42 ? '1' : e < 0.76 ? '2' : '3');
   });
