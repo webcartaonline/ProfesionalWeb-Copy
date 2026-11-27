@@ -52,7 +52,7 @@
     ],
 
     // Columna "Contacto"
-    email: 'webcartaonline@gmail.com',
+    email: 'piambacamilo22@gmail.com',
     telefono: '72 22 072 15',
     ciudad: 'Murcia',
 
