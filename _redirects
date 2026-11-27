@@ -1,18 +1,7 @@
 # Redirecciones de Cloudflare (una por línea: origen  destino  código)
-
-# La portada se ve en tudominio.es/ (sin "index.html")
-/            /index.html  200
-/index.html  /            301
-
-# Si alguien escribe la dirección sin ".html", la lleva a la página correcta
-/servicios    /servicios.html    301
-/proyectos    /proyectos.html    301
-/nosotros     /nosotros.html     301
+# Nota: el ".html" ya lo quita Cloudflare solo (ver wrangler.jsonc),
+# así que aquí no hace falta poner nada para eso.
 
 # La página "Estudio" ahora se llama "Nosotros": las direcciones antiguas llevan a la nueva
-/estudio       /nosotros.html  301
-/estudio.html  /nosotros.html  301
-/contacto     /contacto.html     301
-/aviso-legal  /aviso-legal.html  301
-/privacidad   /privacidad.html   301
-/cookies      /cookies.html      301
+/estudio       /nosotros  301
+/estudio.html  /nosotros  301

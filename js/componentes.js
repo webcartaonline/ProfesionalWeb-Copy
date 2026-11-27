@@ -18,17 +18,17 @@
 
   // Enlaces del menú de arriba (en ordenador y en el móvil)
   var MENU = [
-    { id: 'inicio',    texto: 'Inicio',    archivo: 'index.html' },
-    { id: 'servicios', texto: 'Servicios', archivo: 'servicios.html' },
-    { id: 'proyectos', texto: 'Proyectos', archivo: 'proyectos.html' },
-    { id: 'nosotros',  texto: 'Nosotros',  archivo: 'nosotros.html' }
+    { id: 'inicio',    texto: 'Inicio',    archivo: './' },
+    { id: 'servicios', texto: 'Servicios', archivo: 'servicios' },
+    { id: 'proyectos', texto: 'Proyectos', archivo: 'proyectos' },
+    { id: 'nosotros',  texto: 'Nosotros',  archivo: 'nosotros' }
   ];
 
   // Menú del móvil: las mismas páginas y, al final, Contacto
-  var MENU_MOVIL = MENU.concat([{ id: 'contacto', texto: 'Contacto', archivo: 'contacto.html' }]);
+  var MENU_MOVIL = MENU.concat([{ id: 'contacto', texto: 'Contacto', archivo: 'contacto' }]);
 
   // Botón del menú
-  var BOTON = { texto: 'Escríbenos', archivo: 'contacto.html' };
+  var BOTON = { texto: 'Escríbenos', archivo: 'contacto' };
 
   // Pie de página
   var PIE = {
@@ -37,17 +37,17 @@
 
     // Columna "Páginas"
     paginas: [
-      { texto: 'Inicio',    archivo: 'index.html' },
-      { texto: 'Servicios', archivo: 'servicios.html' },
-      { texto: 'Proyectos', archivo: 'proyectos.html' },
-      { texto: 'Nosotros',  archivo: 'nosotros.html' },
-      { texto: 'Contacto',  archivo: 'contacto.html' }
+      { texto: 'Inicio',    archivo: './' },
+      { texto: 'Servicios', archivo: 'servicios' },
+      { texto: 'Proyectos', archivo: 'proyectos' },
+      { texto: 'Nosotros',  archivo: 'nosotros' },
+      { texto: 'Contacto',  archivo: 'contacto' }
     ],
 
     // Columna "Servicios"
     // (si el enlace empieza por https:// se abre en una pestaña nueva)
     servicios: [
-      { texto: 'Diseño web',     archivo: 'servicios.html' },
+      { texto: 'Diseño web',     archivo: 'servicios' },
       { texto: 'WebCartaOnline', archivo: 'https://webcartaonline.com' }
     ],
 
@@ -58,9 +58,9 @@
 
     // Línea de abajo del todo
     legales: [
-      { id: 'aviso-legal', texto: 'Aviso legal',            archivo: 'aviso-legal.html' },
-      { id: 'privacidad',  texto: 'Política de privacidad', archivo: 'privacidad.html' },
-      { id: 'cookies',     texto: 'Política de cookies',    archivo: 'cookies.html' }
+      { id: 'aviso-legal', texto: 'Aviso legal',            archivo: 'aviso-legal' },
+      { id: 'privacidad',  texto: 'Política de privacidad', archivo: 'privacidad' },
+      { id: 'cookies',     texto: 'Política de cookies',    archivo: 'cookies' }
     ],
     frase: 'Esta podría ser tu web'
     // El año del © se pone solo (siempre el año actual)
@@ -77,7 +77,7 @@
   function url(archivo, raiz) {
     if (/^https?:\/\//.test(archivo)) return archivo; // enlace a otra web: tal cual
     if (!raiz) return archivo;
-    return archivo === 'index.html' ? raiz : raiz + archivo;
+    return archivo === './' ? raiz : raiz + archivo;
   }
   // Marca el enlace de la página en la que estás
   function actual(id, pagina) {
@@ -106,7 +106,7 @@
 
     return '<div class="nav">\n' +
       '<div class="nav-in">\n' +
-      '<a class="nav-logo" href="' + url('index.html', raiz) + '">' + LOGO + '</a>\n' +
+      '<a class="nav-logo" href="' + url('./', raiz) + '">' + LOGO + '</a>\n' +
       '<nav aria-label="Principal">\n<ul class="nav-links">\n' + enlaces + '\n</ul>\n</nav>\n' +
       '<a class="btn btn-dark btn-sm nav-cta" href="' + boton + '">' + BOTON.texto + '</a>\n' +
       // Botón del móvil: muestra la página actual y abre la ventana de navegación
@@ -211,7 +211,7 @@
       '<div>\n<p class="foot-h">Páginas</p>\n' + lista(PIE.paginas, raiz) + '\n</div>\n' +
       '<div>\n<p class="foot-h">Servicios</p>\n' + lista(PIE.servicios, raiz) + '\n</div>\n' +
       '<div>\n<p class="foot-h">Contacto</p>\n<ul>\n' +
-      '<li><a href="' + url('contacto.html', raiz) + '">' + PIE.email + '</a></li>\n' +
+      '<li><a href="' + url('contacto', raiz) + '">' + PIE.email + '</a></li>\n' +
       '<li><span>' + PIE.telefono + '</span></li>\n' +
       '<li><span>' + PIE.ciudad + '</span></li>\n' +
       '</ul>\n</div>\n' +
