@@ -14,7 +14,9 @@
 <link rel="stylesheet" href="css/general.css?v=2">
 <link rel="stylesheet" href="css/contacto.css?v=4">
 <script src="js/general.js?v=1" defer></script>
-<script src="js/contacto.js?v=2" defer></script>
+<script src="js/contacto.js?v=3" defer></script>
+<!-- Cloudflare Turnstile: comprueba que quien envía el formulario es una persona -->
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
 <div class="pw">
@@ -79,6 +81,8 @@
 <dt>Más información</dt><dd>En nuestra <a href="privacidad">Política de privacidad</a>.</dd>
 </dl>
 </div>
+<!-- Comprobación antispam de Cloudflare. Normalmente es invisible; solo aparece si Cloudflare tiene dudas. -->
+<div class="cf-turnstile" id="f-turnstile" data-sitekey="0x4AAAAAAGdAJnGtIkzXmgBC" data-action="contacto" data-appearance="interaction-only" data-language="es"></div>
 <p class="form-error" role="alert" hidden>No se ha podido enviar el mensaje. Inténtalo de nuevo o escríbenos a contacto@profesionalwebs.com.</p>
 <div class="form-foot">
 <small>Te respondemos lo antes posible.</small>

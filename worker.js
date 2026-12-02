@@ -12,6 +12,11 @@
 const DESTINO = 'profesionalwebs@outlook.com';       // Donde te llegan los mensajes
 const REMITENTE = 'formulario@profesionalwebs.com';  // Quién aparece como remitente
 
+// Antispam (Cloudflare Turnstile): solo se aceptan envíos hechos desde tu web.
+// La clave secreta NO está aquí: se guarda en Cloudflare como TURNSTILE_SECRET.
+const TURNSTILE_ACCION = 'contacto';
+const TURNSTILE_DOMINIOS = ['profesionalwebs.com', 'www.profesionalwebs.com'];
+
 const TIPOS = { web: 'Una web', qr: 'Carta digital QR', tienda: 'Tienda online', otro: 'Otra cosa' };
 
 function respuesta(ok, mensaje, estado) {
@@ -19,6 +24,25 @@ function respuesta(ok, mensaje, estado) {
     status: estado,
     headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }
   });
+}
+
+// Pregunta a Cloudflare si el comprobante antispam es de una persona real.
+// Si algo falla, se rechaza el envío (mejor eso que dejar pasar spam).
+async function esPersona(token, ip, env) {
+  if (!env.TURNSTILE_SECRET || typeof token !== 'string' || !token || token.length > 2048) return false;
+  try {
+    const r = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      signal: AbortSignal.timeout(10000),
+      body: new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: token, remoteip: ip || '' })
+    });
+    if (!r.ok) return false;
+    const res = await r.json();
+    return res.success === true && res.action === TURNSTILE_ACCION && TURNSTILE_DOMINIOS.includes(res.hostname);
+  } catch (e) {
+    return false;
+  }
 }
 
 // Quita saltos de línea raros y recorta el texto a un máximo de letras
@@ -38,6 +62,12 @@ async function contacto(request, env) {
   // Trampa para robots: un campo oculto que las personas nunca rellenan.
   // Si viene relleno, fingimos que todo ha ido bien y no enviamos nada.
   if (limpiar(datos.get('web_url'), 200)) return respuesta(true, 'Enviado', 200);
+
+  // Comprobación antispam de Cloudflare Turnstile
+  const ip = request.headers.get('CF-Connecting-IP');
+  if (!(await esPersona(datos.get('cf-turnstile-response'), ip, env))) {
+    return respuesta(false, 'No se ha podido comprobar que eres una persona', 403);
+  }
 
   const nombre = limpiar(datos.get('nombre'), 100);
   const email = limpiar(datos.get('email'), 200);
