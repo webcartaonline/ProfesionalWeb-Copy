@@ -47,12 +47,12 @@
 
   // Sección que vuelve la página negra ("Tu web es tu mejor comercial" + precio)
   var darkZone = root.querySelector('[data-dark-zone]');
-  // Número del precio que cuenta de 0 a 600 la primera vez que se ve
+  // Número del precio que cuenta de 0 a 500 la primera vez que se ve
   var priceVal = root.querySelector('.price-val');
   var priceDone = false;
   function countPrice() {
     priceDone = true;
-    var target = parseInt(priceVal.textContent, 10) || 600;
+    var target = parseInt(priceVal.textContent, 10) || 500;
     var t0 = 0;
     function step(t) {
       if (!t0) t0 = t;

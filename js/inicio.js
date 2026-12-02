@@ -16,12 +16,12 @@
 
   /* ---------- 2. Bloque del precio ----------
      data-fx="price": aparece y las barras crecen al bajar.
-     El número cuenta de 0 a 600 la primera vez que se ve. */
+     El número cuenta de 0 a 500 la primera vez que se ve. */
   var priceVal = PW.root.querySelector('.price-val');
   var priceDone = false;
   function countPrice() {
     priceDone = true;
-    var target = parseInt(priceVal.textContent, 10) || 600;
+    var target = parseInt(priceVal.textContent, 10) || 500;
     var t0 = 0;
     function step(t) {
       if (!t0) t0 = t;
