@@ -52,7 +52,7 @@
     ],
 
     // Columna "Contacto"
-    email: 'piambacamilo22@gmail.com',
+    email: 'contacto@profesionalwebs.com',
     telefono: '72 22 072 15',
     ciudad: 'Murcia',
 

@@ -13,3 +13,6 @@ README.md
 
 # Copia de seguridad local (no se publica)
 *.zip
+
+# El código del formulario (no es una página)
+worker.js

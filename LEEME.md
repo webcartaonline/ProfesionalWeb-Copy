@@ -49,18 +49,15 @@ Todo lo que tienes que completar está **entre corchetes**. En Visual Studio Cod
 - `[X semanas]`: preguntas frecuentes de `contacto.html`.
 - `[Unas líneas sobre ti…]`: `nosotros.html`.
 
-## Activar el formulario de contacto
+## Formulario de contacto
 
-Tu web se publica como páginas fijas: por sí sola no puede enviar emails. Para recibir los mensajes necesitas un servicio de formularios, por ejemplo Formspree.
+El formulario ya funciona con Cloudflare, sin servicios externos:
 
-1. Crea una cuenta en formspree.io con tu email.
-2. Crea un formulario nuevo. Te dará una dirección parecida a `https://formspree.io/f/abcdwxyz`.
-3. Abre `contacto.html`, busca `data-endpoint=""` y pega esa dirección entre las comillas:
-   `data-endpoint="https://formspree.io/f/abcdwxyz"`
-4. Guarda el archivo. Desde ese momento, los mensajes te llegarán al email.
-5. En `privacidad.html`, cambia `[Servicio de formularios]` por el nombre del servicio (por ejemplo, Formspree).
-
-Mientras no lo actives, al pulsar «Enviar mensaje» aparece un aviso con tu email. Así nadie piensa que ha enviado algo que no te ha llegado.
+- Al pulsar «Enviar mensaje», los datos van a `/api/contacto`, que es el archivo `worker.js`.
+- `worker.js` comprueba los datos y te los manda por email a **profesionalwebs@outlook.com**. Si pulsas «Responder» en Outlook, le contestas directamente al cliente.
+- Para que funcione, en Cloudflare tiene que estar activado **Email Routing** en profesionalwebs.com y tu Outlook verificado como dirección de destino.
+- Si quieres recibirlos en otro email, cámbialo en `worker.js` (`DESTINO`) y en `wrangler.jsonc` (`destination_address`), y verifica ese email en Email Routing.
+- El formulario tiene un campo oculto que hace de trampa para robots de spam. No lo quites.
 
 ## Publicar en Cloudflare
 

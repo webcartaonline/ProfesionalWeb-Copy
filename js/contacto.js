@@ -26,10 +26,9 @@
   });
 
   /* ---------- 2. Formulario de contacto ----------
-     Para que funcione de verdad, pega la dirección de tu servicio de
-     formularios (por ejemplo Formspree) en el atributo data-endpoint
-     del <form> en contacto.html. Mientras esté vacío, se muestra un
-     aviso con tu email en lugar de fingir que se ha enviado. */
+     Los datos se envían a /api/contacto (el archivo worker.js), que
+     te los manda por email a profesionalwebs@outlook.com.
+     Si algo falla, se muestra un aviso con el email de contacto. */
   var form = document.getElementById('contact-form');
   var sent = root.querySelector('.sent');
   if (form && sent) {
